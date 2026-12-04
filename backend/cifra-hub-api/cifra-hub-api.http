@@ -1,0 +1,6 @@
+@cifra_hub_api_HostAddress = http://localhost:5299
+
+GET {{cifra_hub_api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
