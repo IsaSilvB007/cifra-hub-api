@@ -42,5 +42,5 @@ dotnet run
 
 - Copie o link  que aparecer e o use em alguma UI para api (exemplo: Swagger)
 ```Text
-http://localhost:5016
+Exemplo: http://localhost:5016
 ```
