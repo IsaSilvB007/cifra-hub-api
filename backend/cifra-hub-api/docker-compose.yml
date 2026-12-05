@@ -4,15 +4,15 @@ services:
     container_name: cifrahub-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: cifrahub_dev
-      POSTGRES_USER: cifrahub
-      POSTGRES_PASSWORD: cifrahub_dev_password
+      POSTGRES_DB: ${POSTGRES_DB:-cifrahub_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-cifrahub}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - cifrahub_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cifrahub -d cifrahub_dev"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cifrahub} -d ${POSTGRES_DB:-cifrahub_dev}"]
       interval: 5s
       timeout: 5s
       retries: 5
