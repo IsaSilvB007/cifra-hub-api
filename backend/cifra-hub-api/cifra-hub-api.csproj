@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>cifra_hub_api</RootNamespace>
+    <RootNamespace>CifraHub.Api</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

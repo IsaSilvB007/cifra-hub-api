@@ -1,5 +1,7 @@
 using System.Text;
-using CifraHub.Api.Data; // confirma o namespace do teu AppDbContext
+using CifraHub.Api.Configuration;
+using CifraHub.Api.Data;
+using CifraHub.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -18,7 +20,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString)
            .UseSnakeCaseNamingConvention());
 
-var jwtSection = builder.Configuration.GetSection("Jwt");
+var jwtSection = builder.Configuration.GetSection(JwtSettings.SectionName);
+builder.Services.Configure<JwtSettings>(jwtSection);
+
+builder.Services.AddScoped<IPasswordHashService, PasswordHashService>();
+builder.Services.AddScoped<ITokenService, TokenService>();
+
 var secretKey = jwtSection["SecretKey"]
     ?? throw new InvalidOperationException("Chave 'Jwt:SecretKey' não configurada.");
 
