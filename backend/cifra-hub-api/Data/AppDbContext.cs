@@ -1,0 +1,59 @@
+using CifraHub.Api.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace CifraHub.Api.Data;
+
+public class AppDbContext : DbContext
+{
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    {
+    }
+
+    // Adicione os DbSet<...> aqui conforme formos criar os Models
+    public DbSet<Categoria> Categorias { get; set; }
+    public DbSet<Conta> Contas { get; set; }
+    public DbSet<Transacao> Transacoes { get; set; }
+    public DbSet<Usuario> Usuarios { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Conta>()
+            .Property(c => c.SaldoInicial)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<Transacao>()
+            .Property(t => t.Valor)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<Usuario>()
+            .HasIndex(u => u.Email)
+            .IsUnique();
+
+        modelBuilder.Entity<Conta>()
+            .HasOne(c => c.Usuario)
+            .WithMany(u => u.Contas)
+            .HasForeignKey(c => c.UserId);
+        
+        modelBuilder.Entity<Transacao>()
+            .HasOne(t => t.Usuario)
+            .WithMany(u => u.Transacoes)
+            .HasForeignKey(t => t.UserId);
+
+        modelBuilder.Entity<Categoria>()
+            .HasOne(c => c.Usuario)
+            .WithMany(u => u.Categorias)
+            .HasForeignKey(c => c.UserId);
+
+        modelBuilder.Entity<Transacao>()
+            .HasOne(t => t.Conta)
+            .WithMany(c => c.Transacoes)
+            .HasForeignKey(t => t.ContaId);
+
+        modelBuilder.Entity<Transacao>()
+            .HasOne(t => t.Categoria)
+            .WithMany(cat => cat.Transacoes)
+            .HasForeignKey(t => t.CategoriaId);
+    }
+}

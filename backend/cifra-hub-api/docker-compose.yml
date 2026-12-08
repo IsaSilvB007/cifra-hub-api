@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cifrahub-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cifrahub_dev
+      POSTGRES_USER: cifrahub
+      POSTGRES_PASSWORD: cifrahub_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - cifrahub_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cifrahub -d cifrahub_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  cifrahub_pgdata:
