@@ -3,23 +3,42 @@
 CifraHub é uma plicação para gerenciamento de finanças pessoais e empresariais.
 
 ## Colaboradores
-- Isadora: https://github.com/IsaSilvB007
-- Víctor: https://github.com/victorcampesi
+- **Isadora:** https://github.com/IsaSilvB007
+- **Víctor:** https://github.com/victorcampesi
+
+## Tecnologias
+- Linguagem de Programação: C#
+- ORM: Entity Framework Core
+- Framework: Angular, ASP.NET Core
+- Database: PostgreSQL
+- Virtualização: Docker
 
 ## Arquitetura Proposta
 
 ```Text
-meu-projeto/
-├── .github/                  # workflows de CI/CD
-├── backend/                  # solução e projetos .NET
-│   ├── MeuProjeto.sln
-│   └── src/
-│       └── MeuProjeto.Api/
-├── frontend/                 # aplicação Angular
-│   ├── src/
-│   ├── angular.json
-│   └── package.json
+cifra-hub-api/                          # Raiz do monorepo
+├── .github/                            # Workflows de CI/CD (futuro)
+├── backend/
+│   ├── cifra-hub-api.slnx
+│   └── cifra-hub-api/                  # Projeto ASP.NET Core Web API 
+│       ├── Configuration/              # Opções tipadas 
+│       ├── Controllers/                # Endpoints HTTP
+│       ├── Data/                       # AppDbContext.cs + Migrations/ (EF Core)
+│       │   └── Migrations/
+│       ├── DTOs/                       # Contratos de entrada e saída
+│       ├── Models/                     # Entidades do domínio mapeadas pelo EF Core
+│       ├── Properties/
+│       ├── Repositories/               # Interfaces + consultas LINQ no AppDbContext
+│       ├── Services/                   # Interfaces + regras de negócio
+│       ├── appsettings.json
+│       ├── appsettings.example.json      # Modelo versionado sem senhas
+│       ├── cifra-hub-api.csproj
+│       └── Program.cs
+├── frontend/                           # Angular 
+├── .env.example                        # Modelo versionado das variáveis do Docker
+├── docker-compose.yml                  # Container do PostgreSQL 16+
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
