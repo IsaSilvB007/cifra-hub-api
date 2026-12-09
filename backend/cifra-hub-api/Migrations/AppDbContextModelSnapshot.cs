@@ -17,7 +17,7 @@ namespace cifra_hub_api.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -87,6 +87,39 @@ namespace cifra_hub_api.Migrations
                         .HasDatabaseName("ix_contas_user_id");
 
                     b.ToTable("contas", (string)null);
+                });
+
+            modelBuilder.Entity("CifraHub.Api.Models.Familia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CodigoConvite")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("codigo_convite");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("criado_em");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("nome");
+
+                    b.HasKey("Id")
+                        .HasName("pk_familias");
+
+                    b.HasIndex("CodigoConvite")
+                        .IsUnique()
+                        .HasDatabaseName("ix_familias_codigo_convite");
+
+                    b.ToTable("familias", (string)null);
                 });
 
             modelBuilder.Entity("CifraHub.Api.Models.Transacao", b =>
@@ -165,6 +198,10 @@ namespace cifra_hub_api.Migrations
                         .HasColumnType("text")
                         .HasColumnName("email");
 
+                    b.Property<int?>("FamiliaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("familia_id");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("text")
@@ -181,6 +218,9 @@ namespace cifra_hub_api.Migrations
                     b.HasIndex("Email")
                         .IsUnique()
                         .HasDatabaseName("ix_usuarios_email");
+
+                    b.HasIndex("FamiliaId")
+                        .HasDatabaseName("ix_usuarios_familia_id");
 
                     b.ToTable("usuarios", (string)null);
                 });
@@ -239,6 +279,17 @@ namespace cifra_hub_api.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("CifraHub.Api.Models.Usuario", b =>
+                {
+                    b.HasOne("CifraHub.Api.Models.Familia", "Familia")
+                        .WithMany("Membros")
+                        .HasForeignKey("FamiliaId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_usuarios_familias_familia_id");
+
+                    b.Navigation("Familia");
+                });
+
             modelBuilder.Entity("CifraHub.Api.Models.Categoria", b =>
                 {
                     b.Navigation("Transacoes");
@@ -247,6 +298,11 @@ namespace cifra_hub_api.Migrations
             modelBuilder.Entity("CifraHub.Api.Models.Conta", b =>
                 {
                     b.Navigation("Transacoes");
+                });
+
+            modelBuilder.Entity("CifraHub.Api.Models.Familia", b =>
+                {
+                    b.Navigation("Membros");
                 });
 
             modelBuilder.Entity("CifraHub.Api.Models.Usuario", b =>

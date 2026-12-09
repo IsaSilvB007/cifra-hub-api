@@ -14,6 +14,7 @@ public class AppDbContext : DbContext
     public DbSet<Conta> Contas { get; set; }
     public DbSet<Transacao> Transacoes { get; set; }
     public DbSet<Usuario> Usuarios { get; set; }
+    public DbSet<Familia> Familias {get; set;}
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -55,5 +56,15 @@ public class AppDbContext : DbContext
             .HasOne(t => t.Categoria)
             .WithMany(cat => cat.Transacoes)
             .HasForeignKey(t => t.CategoriaId);
+
+        modelBuilder.Entity<Familia>()
+            .HasIndex(f => f.CodigoConvite)
+            .IsUnique();
+
+        modelBuilder.Entity<Usuario>()
+            .HasOne(u => u.Familia)
+            .WithMany(f => f.Membros)
+            .HasForeignKey(u => u.FamiliaId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }
