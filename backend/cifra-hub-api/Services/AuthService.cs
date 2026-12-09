@@ -58,6 +58,26 @@ public class AuthService(
         return CriarAuthResponse(usuario);
     }
 
+    public async Task<UsuarioResponseDto?> ObterUsuarioPorIdAsync(int usuarioId)
+    {
+        var usuario = await context.Usuarios
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Id == usuarioId);
+
+        if (usuario is null)
+        {
+            return null;
+        }
+
+        return new UsuarioResponseDto
+        {
+            Id = usuario.Id,
+            Nome = usuario.Nome,
+            Email = usuario.Email,
+            CriadoEm = usuario.CriadoEm
+        };
+    }
+
     private AuthResponseDto CriarAuthResponse(Usuario usuario)
     {
         var token = tokenService.GenerateToken(usuario.Id, usuario.Email, usuario.Nome);
