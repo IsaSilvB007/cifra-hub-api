@@ -16,8 +16,4 @@ public class RegisterRequestDto
     [Required(ErrorMessage = "A senha é obrigatória.")]
     [StringLength(100, MinimumLength = 6, ErrorMessage = "A senha deve ter entre 6 e 100 caracteres.")]
     public string Senha { get; set; } = string.Empty;
-
-    [Required(ErrorMessage = "O nome da família é obrigatório.")]
-    [StringLength(100, MinimumLength = 2, ErrorMessage = "O nome da família deve ter entre 2 e 100 caracteres.")]
-    public string NomeFamilia { get; set; } = string.Empty;
 }

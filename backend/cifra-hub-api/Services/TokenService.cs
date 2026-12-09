@@ -11,7 +11,7 @@ public class TokenService(IOptions<JwtSettings> jwtSettings) : ITokenService
 {
     private readonly JwtSettings _jwtSettings = jwtSettings.Value;
 
-    public string GenerateToken(Guid usuarioId, Guid familiaId, string email, string nome)
+    public string GenerateToken(int usuarioId, string email, string nome)
     {
         if (string.IsNullOrWhiteSpace(_jwtSettings.SecretKey))
         {
@@ -22,7 +22,6 @@ public class TokenService(IOptions<JwtSettings> jwtSettings) : ITokenService
         {
             new(JwtRegisteredClaimNames.Sub, usuarioId.ToString()),
             new("usuario_id", usuarioId.ToString()),
-            new("familia_id", familiaId.ToString()),
             new(JwtRegisteredClaimNames.Email, email),
             new(JwtRegisteredClaimNames.Name, nome),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
