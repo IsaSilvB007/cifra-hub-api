@@ -7,4 +7,3 @@ public interface ICurrentUserService
     string Nome { get; }
     bool IsAuthenticated { get; }
 }
-
