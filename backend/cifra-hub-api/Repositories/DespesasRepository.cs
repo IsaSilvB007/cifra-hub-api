@@ -1,4 +1,5 @@
 using CifraHub.Api.Data;
+using CifraHub.Api.Enums;
 using CifraHub.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -38,6 +39,38 @@ public class DespesaRepository : IDespesaRepository
             .Where(u => u.Id == usuarioId)
             .Select(u => u.FamiliaId)
             .FirstOrDefaultAsync();
+    }
+
+    public async Task<List<Despesa>> ListarVisiveisPorCompetenciaAsync(int usuarioId, int? familiaId, int mes, int ano)
+    {
+        var inicioMes = new DateOnly(ano, mes, 1);
+        var fimMes = inicioMes.AddMonths(1).AddDays(-1);
+
+        var query = _context.Despesas
+            .AsNoTracking()
+            .Include(d => d.Categoria)
+            .Where(d =>
+                d.UserId == usuarioId ||
+                (familiaId.HasValue &&
+                 d.FamiliaId == familiaId.Value &&
+                 d.Visibilidade == VisibilidadeDespesa.Compartilhado));
+
+        query = query.Where(d =>
+            (d.Recorrencia == TipoRecorrencia.Pontual &&
+             d.DataInicio >= inicioMes &&
+             d.DataInicio <= fimMes) ||
+            (d.Recorrencia == TipoRecorrencia.Mensal &&
+             d.DataInicio <= fimMes &&
+             (d.DataFim == null || d.DataFim >= inicioMes)) ||
+            (d.Recorrencia == TipoRecorrencia.Anual &&
+             d.DataInicio <= fimMes &&
+             (d.DataFim == null || d.DataFim >= inicioMes) &&
+             d.DataInicio.Month == mes));
+
+        return await query
+            .OrderBy(d => d.DataInicio)
+            .ThenBy(d => d.Id)
+            .ToListAsync();
     }
 
     public async Task RemoverAsync(Despesa despesa)
