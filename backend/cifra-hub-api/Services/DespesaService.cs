@@ -18,6 +18,24 @@ public class DespesaService : IDespesaService
         _currentUserService = currentUserService;
     }
 
+    public async Task<List<DespesasResponseDto>> ListarPorCompetenciaAsync(int mes, int ano)
+    {
+        if (!_currentUserService.IsAuthenticated)
+            throw new UnauthorizedAccessException("Usuário não autenticado.");
+
+        if (mes < 1 || mes > 12)
+            throw new ArgumentException("O mês deve estar entre 1 e 12.");
+
+        if (ano < 2000 || ano > 2100)
+            throw new ArgumentException("O ano informado é inválido.");
+
+        var usuarioId = _currentUserService.UsuarioId;
+        var familiaId = await _despesaRepository.ObterFamiliaIdDoUsuarioAsync(usuarioId);
+
+        var despesas = await _despesaRepository.ListarVisiveisPorCompetenciaAsync(usuarioId, familiaId, mes, ano);
+        return despesas.Select(MapearParaDto).ToList();
+    }
+
     public async Task<DespesasResponseDto> CriarAsync(CriarDespesaDto dto)
     {
         if (!_currentUserService.IsAuthenticated)

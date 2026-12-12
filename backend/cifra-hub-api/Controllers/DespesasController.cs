@@ -17,6 +17,27 @@ public class DespesasController : ControllerBase
         _despesaService = despesaService;
     }
 
+    [HttpGet]
+    [ProducesResponseType(typeof(List<DespesasResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Listar([FromQuery] int mes, [FromQuery] int ano)
+    {
+        try
+        {
+            var despesas = await _despesaService.ListarPorCompetenciaAsync(mes, ano);
+            return Ok(despesas);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return Unauthorized();
+        }
+    }
+
     [HttpPost]
     [ProducesResponseType(typeof(DespesasResponseDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
