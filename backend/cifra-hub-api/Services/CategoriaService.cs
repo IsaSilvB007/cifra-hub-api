@@ -61,6 +61,9 @@ public class CategoriaService : ICategoriaService
         if (categoria is null)
             return false;
 
+        if (await _repository.PossuiVinculosAsync(id))
+            throw new InvalidOperationException("Não é possível excluir uma categoria que possui despesas ou transações vinculadas.");
+
         await _repository.RemoverAsync(categoria);
         return true;
     }
