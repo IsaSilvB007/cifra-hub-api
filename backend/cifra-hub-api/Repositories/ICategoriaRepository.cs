@@ -8,5 +8,6 @@ public interface ICategoriaRepository
     Task<Categoria?> ObterPorIdEUsuarioAsync(int id, int userId);
     Task<Categoria> AdicionarAsync(Categoria categoria);
     Task AtualizarAsync(Categoria categoria);
+    Task<bool> PossuiVinculosAsync(int categoriaId);
     Task RemoverAsync(Categoria categoria);
 }

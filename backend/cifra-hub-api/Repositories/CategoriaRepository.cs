@@ -41,6 +41,12 @@ public class CategoriaRepository : ICategoriaRepository
         await _context.SaveChangesAsync();
     }
 
+    public async Task<bool> PossuiVinculosAsync(int categoriaId)
+    {
+        return await _context.Despesas.AnyAsync(d => d.CategoriaId == categoriaId)
+            || await _context.Transacoes.AnyAsync(t => t.CategoriaId == categoriaId);
+    }
+
     public async Task RemoverAsync(Categoria categoria)
     {
         _context.Categorias.Remove(categoria);
