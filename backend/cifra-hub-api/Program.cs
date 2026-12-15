@@ -36,6 +36,7 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IDespesaRepository, DespesaRepository>();
 builder.Services.AddScoped<IDespesaService, DespesaService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 var secretKey = jwtSection["SecretKey"]
     ?? throw new InvalidOperationException("Chave 'Jwt:SecretKey' não configurada.");
