@@ -49,6 +49,7 @@ public class DespesaRepository : IDespesaRepository
         var query = _context.Despesas
             .AsNoTracking()
             .Include(d => d.Categoria)
+            .Include(d => d.Usuario)
             .Where(d =>
                 d.UserId == usuarioId ||
                 (familiaId.HasValue &&

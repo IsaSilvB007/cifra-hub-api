@@ -53,6 +53,19 @@ public class DashboardService : IDashboardService
             .ThenBy(c => c.CategoriaNome)
             .ToList();
 
+        var porMembro = despesas
+            .GroupBy(d => d.UserId)
+            .Select(grupo => new MembroResumoDto
+            {
+                UsuarioId = grupo.Key,
+                UsuarioNome = grupo.First().Usuario?.Nome ?? "Usuário desconhecido",
+                Total = grupo.Sum(d => d.Valor),
+                QuantidadeLancamentos = grupo.Count()
+            })
+            .OrderByDescending(m => m.Total)
+            .ThenBy(m => m.UsuarioNome)
+            .ToList();
+
         var totalGasto = porCategoria.Sum(c => c.Total);
 
         return new DashboardResumoDto
@@ -60,7 +73,8 @@ public class DashboardService : IDashboardService
             Ano = anoFinal,
             Mes = mesFinal,
             TotalGasto = totalGasto,
-            PorCategoria = porCategoria
+            PorCategoria = porCategoria,
+            PorMembro = porMembro
         };
     }
 }

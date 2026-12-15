@@ -6,4 +6,5 @@ public class DashboardResumoDto
     public int Mes {get; set;}
     public decimal TotalGasto {get; set;}
     public List<CategoriaResumoDto> PorCategoria {get; set;} = [];
+    public List<MembroResumoDto> PorMembro {get; set;} = [];
 }
