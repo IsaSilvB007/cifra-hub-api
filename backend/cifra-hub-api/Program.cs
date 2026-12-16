@@ -1,9 +1,12 @@
 using System.Text;
-using CifraHub.Api.Data; // confirma o namespace do teu AppDbContext
+using CifraHub.Api.Configuration;
+using CifraHub.Api.Data;
+using CifraHub.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using CifraHub.Api.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,7 +21,23 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString)
            .UseSnakeCaseNamingConvention());
 
-var jwtSection = builder.Configuration.GetSection("Jwt");
+builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
+builder.Services.AddScoped<ICategoriaService, CategoriaService>();
+builder.Services.AddScoped<IFamiliaRepository, FamiliaRepository>();
+builder.Services.AddScoped<IFamiliaService, FamiliaService>();
+
+var jwtSection = builder.Configuration.GetSection(JwtSettings.SectionName);
+builder.Services.Configure<JwtSettings>(jwtSection);
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+builder.Services.AddScoped<IPasswordHashService, PasswordHashService>();
+builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IDespesaRepository, DespesaRepository>();
+builder.Services.AddScoped<IDespesaService, DespesaService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+
 var secretKey = jwtSection["SecretKey"]
     ?? throw new InvalidOperationException("Chave 'Jwt:SecretKey' não configurada.");
 

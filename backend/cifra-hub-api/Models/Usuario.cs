@@ -11,4 +11,7 @@ public class Usuario
     public string Email { get; set; } = String.Empty;
     public string SenhaHash { get; set; } = String.Empty;
     public DateTime CriadoEm { get; set; } = DateTime.UtcNow;
+
+    public int? FamiliaId {get; set;}
+    public Familia? Familia {get; set;}
 }

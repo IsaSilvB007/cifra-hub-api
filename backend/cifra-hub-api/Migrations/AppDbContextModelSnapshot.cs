@@ -17,7 +17,7 @@ namespace cifra_hub_api.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -87,6 +87,120 @@ namespace cifra_hub_api.Migrations
                         .HasDatabaseName("ix_contas_user_id");
 
                     b.ToTable("contas", (string)null);
+                });
+
+            modelBuilder.Entity("CifraHub.Api.Models.Despesa", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("categoria_id");
+
+                    b.Property<int?>("ContaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("conta_id");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("criado_em");
+
+                    b.Property<DateOnly?>("DataFim")
+                        .HasColumnType("date")
+                        .HasColumnName("data_fim");
+
+                    b.Property<DateOnly>("DataInicio")
+                        .HasColumnType("date")
+                        .HasColumnName("data_inicio");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("descricao");
+
+                    b.Property<int?>("FamiliaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("familia_id");
+
+                    b.Property<int>("FormaPagamento")
+                        .HasColumnType("integer")
+                        .HasColumnName("forma_pagamento");
+
+                    b.Property<string>("Observacao")
+                        .HasColumnType("text")
+                        .HasColumnName("observacao");
+
+                    b.Property<int>("Recorrencia")
+                        .HasColumnType("integer")
+                        .HasColumnName("recorrencia");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<decimal>("Valor")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
+                        .HasColumnName("valor");
+
+                    b.Property<int>("Visibilidade")
+                        .HasColumnType("integer")
+                        .HasColumnName("visibilidade");
+
+                    b.HasKey("Id")
+                        .HasName("pk_despesas");
+
+                    b.HasIndex("CategoriaId")
+                        .HasDatabaseName("ix_despesas_categoria_id");
+
+                    b.HasIndex("ContaId")
+                        .HasDatabaseName("ix_despesas_conta_id");
+
+                    b.HasIndex("FamiliaId")
+                        .HasDatabaseName("ix_despesas_familia_id");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_despesas_user_id");
+
+                    b.ToTable("despesas", (string)null);
+                });
+
+            modelBuilder.Entity("CifraHub.Api.Models.Familia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CodigoConvite")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("codigo_convite");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("criado_em");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("nome");
+
+                    b.HasKey("Id")
+                        .HasName("pk_familias");
+
+                    b.HasIndex("CodigoConvite")
+                        .IsUnique()
+                        .HasDatabaseName("ix_familias_codigo_convite");
+
+                    b.ToTable("familias", (string)null);
                 });
 
             modelBuilder.Entity("CifraHub.Api.Models.Transacao", b =>
@@ -165,6 +279,10 @@ namespace cifra_hub_api.Migrations
                         .HasColumnType("text")
                         .HasColumnName("email");
 
+                    b.Property<int?>("FamiliaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("familia_id");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("text")
@@ -181,6 +299,9 @@ namespace cifra_hub_api.Migrations
                     b.HasIndex("Email")
                         .IsUnique()
                         .HasDatabaseName("ix_usuarios_email");
+
+                    b.HasIndex("FamiliaId")
+                        .HasDatabaseName("ix_usuarios_familia_id");
 
                     b.ToTable("usuarios", (string)null);
                 });
@@ -205,6 +326,43 @@ namespace cifra_hub_api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_contas_usuarios_user_id");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("CifraHub.Api.Models.Despesa", b =>
+                {
+                    b.HasOne("CifraHub.Api.Models.Categoria", "Categoria")
+                        .WithMany()
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_despesas_categorias_categoria_id");
+
+                    b.HasOne("CifraHub.Api.Models.Conta", "Conta")
+                        .WithMany()
+                        .HasForeignKey("ContaId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_despesas_contas_conta_id");
+
+                    b.HasOne("CifraHub.Api.Models.Familia", "Familia")
+                        .WithMany()
+                        .HasForeignKey("FamiliaId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_despesas_familias_familia_id");
+
+                    b.HasOne("CifraHub.Api.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_despesas_usuarios_user_id");
+
+                    b.Navigation("Categoria");
+
+                    b.Navigation("Conta");
+
+                    b.Navigation("Familia");
 
                     b.Navigation("Usuario");
                 });
@@ -239,6 +397,17 @@ namespace cifra_hub_api.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("CifraHub.Api.Models.Usuario", b =>
+                {
+                    b.HasOne("CifraHub.Api.Models.Familia", "Familia")
+                        .WithMany("Membros")
+                        .HasForeignKey("FamiliaId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_usuarios_familias_familia_id");
+
+                    b.Navigation("Familia");
+                });
+
             modelBuilder.Entity("CifraHub.Api.Models.Categoria", b =>
                 {
                     b.Navigation("Transacoes");
@@ -247,6 +416,11 @@ namespace cifra_hub_api.Migrations
             modelBuilder.Entity("CifraHub.Api.Models.Conta", b =>
                 {
                     b.Navigation("Transacoes");
+                });
+
+            modelBuilder.Entity("CifraHub.Api.Models.Familia", b =>
+                {
+                    b.Navigation("Membros");
                 });
 
             modelBuilder.Entity("CifraHub.Api.Models.Usuario", b =>
