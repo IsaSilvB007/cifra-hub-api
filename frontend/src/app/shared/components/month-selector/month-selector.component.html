@@ -1,0 +1,27 @@
+<div
+  class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2 py-1.5 shadow-sm"
+  role="group"
+  aria-label="Seletor de mês e ano"
+>
+  <button
+    mat-icon-button
+    type="button"
+    (click)="anterior()"
+    aria-label="Mês anterior"
+  >
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+
+  <span class="min-w-36 text-center text-sm font-semibold text-slate-800">
+    {{ labelFormatado() }}
+  </span>
+
+  <button
+    mat-icon-button
+    type="button"
+    (click)="proximo()"
+    aria-label="Próximo mês"
+  >
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</div>
