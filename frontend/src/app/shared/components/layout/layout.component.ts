@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { AuthService } from '../../../core/services/auth.service';
 
 export interface NavItem {
   label: string;
@@ -32,6 +33,7 @@ export interface NavItem {
 export class LayoutComponent {
   private readonly breakpointObserver = inject(BreakpointObserver);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly authService = inject(AuthService);
 
   readonly userName = input<string>('Usuário');
   readonly logoutClick = output<void>();
@@ -46,8 +48,12 @@ export class LayoutComponent {
     { label: 'Família', route: '/familia', icon: 'groups' },
   ];
 
+  readonly displayUserName = computed(
+    () => this.authService.currentUser()?.nome ?? this.userName()
+  );
+
   readonly userInitial = computed(() => {
-    const nome = this.userName().trim();
+    const nome = this.displayUserName().trim();
     return nome ? nome.charAt(0).toUpperCase() : 'U';
   });
 
@@ -76,6 +82,7 @@ export class LayoutComponent {
     if (this.isMobile()) {
       this.sidenavOpened.set(false);
     }
+    this.authService.logout();
     this.logoutClick.emit();
   }
 }
