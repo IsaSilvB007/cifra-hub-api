@@ -5,6 +5,7 @@ import { LayoutComponent } from './shared/components/layout/layout.component';
 import { LoginComponent } from './features/auth/login/login.component';
 import { RegisterComponent } from './features/auth/register/register.component';
 import { DashboardPlaceholderComponent } from './features/dashboard/dashboard-placeholder.component';
+import { CategoriasComponent } from './features/categorias/categorias.component';
 
 export const routes: Routes = [
   {
@@ -25,7 +26,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardPlaceholderComponent },
       { path: 'despesas', component: DashboardPlaceholderComponent },
-      { path: 'categorias', component: DashboardPlaceholderComponent },
+      { path: 'categorias', component: CategoriasComponent },
       { path: 'familia', component: DashboardPlaceholderComponent },
     ],
   },
