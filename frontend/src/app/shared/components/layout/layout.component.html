@@ -43,8 +43,14 @@
         @for (item of navItems; track item.route) {
           <a
             [routerLink]="item.route"
-            routerLinkActive="bg-slate-900 text-white"
-            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+            routerLinkActive
+            #rla="routerLinkActive"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors"
+            [class]="
+              rla.isActive
+                ? 'bg-slate-900 text-white hover:bg-slate-800'
+                : 'text-slate-700 hover:bg-fuchsia-100/70 hover:text-fuchsia-950'
+            "
             (click)="onNavItemClick()"
           >
             <mat-icon>{{ item.icon }}</mat-icon>
