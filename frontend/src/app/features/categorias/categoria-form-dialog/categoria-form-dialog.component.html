@@ -2,8 +2,8 @@
   {{ editando ? 'Editar categoria' : 'Nova categoria' }}
 </h2>
 
-<mat-dialog-content>
-  <form [formGroup]="form" (ngSubmit)="salvar()" class="mt-2 flex flex-col gap-4" novalidate>
+<mat-dialog-content class="!pt-3">
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="flex flex-col gap-4" novalidate>
     <mat-form-field appearance="outline" class="w-full">
       <mat-label>Nome</mat-label>
       <input
