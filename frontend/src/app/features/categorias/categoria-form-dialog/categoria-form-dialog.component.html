@@ -1,0 +1,38 @@
+<h2 mat-dialog-title class="text-lg font-semibold text-slate-900">
+  {{ editando ? 'Editar categoria' : 'Nova categoria' }}
+</h2>
+
+<mat-dialog-content class="!pt-3">
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="flex flex-col gap-4" novalidate>
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Nome</mat-label>
+      <input
+        matInput
+        type="text"
+        formControlName="nome"
+        placeholder="Ex.: Moradia, Alimentação, Salário"
+      />
+      @if (form.controls.nome.touched && form.controls.nome.hasError('required')) {
+        <mat-error>Informe o nome da categoria.</mat-error>
+      }
+      @if (form.controls.nome.touched && form.controls.nome.hasError('minlength')) {
+        <mat-error>Use pelo menos 2 caracteres.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Tipo</mat-label>
+      <mat-select formControlName="tipo">
+        <mat-option [value]="TipoCategoria.Despesa">Despesa</mat-option>
+        <mat-option [value]="TipoCategoria.Receita">Receita</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="gap-2">
+  <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+  <button mat-flat-button type="button" (click)="salvar()">
+    {{ editando ? 'Salvar alterações' : 'Criar categoria' }}
+  </button>
+</mat-dialog-actions>
