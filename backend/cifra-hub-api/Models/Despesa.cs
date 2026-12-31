@@ -11,6 +11,7 @@ public class Despesa
 
     public VisibilidadeDespesa Visibilidade { get; set; } = VisibilidadeDespesa.Compartilhado;
     public TipoRecorrencia Recorrencia { get; set; } = TipoRecorrencia.Pontual;
+    public TipoCategoria Tipo { get; set; } = TipoCategoria.Despesa;
 
     public DateOnly DataInicio { get; set; }
     public DateOnly? DataFim { get; set; }

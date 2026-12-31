@@ -139,6 +139,12 @@ namespace cifra_hub_api.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("recorrencia");
 
+                    b.Property<int>("Tipo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(2)
+                        .HasColumnName("tipo");
+
                     b.Property<int>("UserId")
                         .HasColumnType("integer")
                         .HasColumnName("user_id");

@@ -18,7 +18,7 @@ public class DespesaService : IDespesaService
         _currentUserService = currentUserService;
     }
 
-    public async Task<List<DespesasResponseDto>> ListarPorCompetenciaAsync(int mes, int ano)
+    public async Task<List<DespesasResponseDto>> ListarPorCompetenciaAsync(int mes, int ano, TipoCategoria? tipo = null)
     {
         if (!_currentUserService.IsAuthenticated)
             throw new UnauthorizedAccessException("Usuário não autenticado.");
@@ -29,10 +29,13 @@ public class DespesaService : IDespesaService
         if (ano < 2000 || ano > 2100)
             throw new ArgumentException("O ano informado é inválido.");
 
+        if (tipo.HasValue && !Enum.IsDefined(tipo.Value))
+            throw new ArgumentException("Tipo de transação inválido. Use 1 (Receita) ou 2 (Despesa).");
+
         var usuarioId = _currentUserService.UsuarioId;
         var familiaId = await _despesaRepository.ObterFamiliaIdDoUsuarioAsync(usuarioId);
 
-        var despesas = await _despesaRepository.ListarVisiveisPorCompetenciaAsync(usuarioId, familiaId, mes, ano);
+        var despesas = await _despesaRepository.ListarVisiveisPorCompetenciaAsync(usuarioId, familiaId, mes, ano, tipo);
         return despesas.Select(MapearParaDto).ToList();
     }
 
@@ -60,6 +63,7 @@ public class DespesaService : IDespesaService
             Observacao = string.IsNullOrWhiteSpace(dto.Observacao) ? null : dto.Observacao.Trim(),
             Visibilidade = dto.Visibilidade,
             Recorrencia = dto.Recorrencia,
+            Tipo = dto.Tipo,
             DataInicio = dto.DataInicio,
             DataFim = dto.Recorrencia == TipoRecorrencia.Pontual ? dto.DataInicio : dto.DataFim,
             FormaPagamento = dto.FormaPagamento,
@@ -102,6 +106,9 @@ public class DespesaService : IDespesaService
         if (!Enum.IsDefined(dto.Recorrencia))
             throw new ArgumentException("Tipo de recorrência inválido.");
 
+        if (!Enum.IsDefined(dto.Tipo))
+            throw new ArgumentException("Tipo de transação inválido. Use 1 (Receita) ou 2 (Despesa).");
+
         if (!Enum.IsDefined(dto.FormaPagamento))
             throw new ArgumentException("Forma de pagamento inválida.");
 
@@ -119,6 +126,7 @@ public class DespesaService : IDespesaService
             Observacao = despesa.Observacao,
             Visibilidade = despesa.Visibilidade,
             Recorrencia = despesa.Recorrencia,
+            Tipo = despesa.Tipo,
             DataInicio = despesa.DataInicio,
             DataFim = despesa.DataFim,
             FormaPagamento = despesa.FormaPagamento,
