@@ -1,4 +1,5 @@
 using CifraHub.Api.DTOs.Dashboard;
+using CifraHub.Api.Enums;
 using CifraHub.Api.Repositories;
 
 namespace CifraHub.Api.Services;
@@ -41,11 +42,12 @@ public class DashboardService : IDashboardService
             anoFinal);
 
         var porCategoria = despesas
-            .GroupBy(d => d.CategoriaId)
+            .GroupBy(d => new { d.CategoriaId, d.Tipo })
             .Select(grupo => new CategoriaResumoDto
             {
-                CategoriaId = grupo.Key,
+                CategoriaId = grupo.Key.CategoriaId,
                 CategoriaNome = grupo.First().Categoria?.Nome ?? "Sem categoria",
+                Tipo = grupo.Key.Tipo,
                 Total = grupo.Sum(d => d.Valor),
                 QuantidadeLancamentos = grupo.Count()
             })
@@ -55,24 +57,44 @@ public class DashboardService : IDashboardService
 
         var porMembro = despesas
             .GroupBy(d => d.UserId)
-            .Select(grupo => new MembroResumoDto
+            .Select(grupo =>
             {
-                UsuarioId = grupo.Key,
-                UsuarioNome = grupo.First().Usuario?.Nome ?? "Usuário desconhecido",
-                Total = grupo.Sum(d => d.Valor),
-                QuantidadeLancamentos = grupo.Count()
+                var totalReceitasMembro = grupo
+                    .Where(d => d.Tipo == TipoCategoria.Receita)
+                    .Sum(d => d.Valor);
+                var totalDespesasMembro = grupo
+                    .Where(d => d.Tipo == TipoCategoria.Despesa)
+                    .Sum(d => d.Valor);
+
+                return new MembroResumoDto
+                {
+                    UsuarioId = grupo.Key,
+                    UsuarioNome = grupo.First().Usuario?.Nome ?? "Usuário desconhecido",
+                    TotalReceitas = totalReceitasMembro,
+                    TotalDespesas = totalDespesasMembro,
+                    Total = totalDespesasMembro,
+                    QuantidadeLancamentos = grupo.Count()
+                };
             })
-            .OrderByDescending(m => m.Total)
+            .OrderByDescending(m => m.TotalDespesas)
             .ThenBy(m => m.UsuarioNome)
             .ToList();
 
-        var totalGasto = porCategoria.Sum(c => c.Total);
+        var totalReceitas = despesas
+            .Where(d => d.Tipo == TipoCategoria.Receita)
+            .Sum(d => d.Valor);
+        var totalDespesas = despesas
+            .Where(d => d.Tipo == TipoCategoria.Despesa)
+            .Sum(d => d.Valor);
 
         return new DashboardResumoDto
         {
             Ano = anoFinal,
             Mes = mesFinal,
-            TotalGasto = totalGasto,
+            TotalReceitas = totalReceitas,
+            TotalDespesas = totalDespesas,
+            Saldo = totalReceitas - totalDespesas,
+            TotalGasto = totalDespesas,
             PorCategoria = porCategoria,
             PorMembro = porMembro
         };

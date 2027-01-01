@@ -1,3 +1,4 @@
+using CifraHub.Api.Enums;
 using CifraHub.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -69,8 +70,12 @@ public class AppDbContext : DbContext
             .OnDelete(DeleteBehavior.SetNull);
 
         modelBuilder.Entity<Despesa>()
-        .Property(d => d.Valor)
-        .HasPrecision(18, 2);
+            .Property(d => d.Valor)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<Despesa>()
+            .Property(d => d.Tipo)
+            .HasDefaultValue(TipoCategoria.Despesa);
 
         modelBuilder.Entity<Despesa>()
             .HasOne(d => d.Usuario)

@@ -19,6 +19,8 @@ public class CriarDespesaDto
 
     public TipoRecorrencia Recorrencia { get; set; } = TipoRecorrencia.Pontual;
 
+    public TipoCategoria Tipo { get; set; } = TipoCategoria.Despesa;
+
     [Required]
     public DateOnly DataInicio { get; set; }
 

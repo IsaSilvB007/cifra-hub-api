@@ -11,6 +11,7 @@ public class DespesasResponseDto
 
     public VisibilidadeDespesa Visibilidade { get; set; }
     public TipoRecorrencia Recorrencia { get; set; }
+    public TipoCategoria Tipo { get; set; }
 
     public DateOnly DataInicio { get; set; }
     public DateOnly? DataFim { get; set; }

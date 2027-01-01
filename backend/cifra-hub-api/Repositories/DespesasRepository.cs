@@ -41,7 +41,7 @@ public class DespesaRepository : IDespesaRepository
             .FirstOrDefaultAsync();
     }
 
-    public async Task<List<Despesa>> ListarVisiveisPorCompetenciaAsync(int usuarioId, int? familiaId, int mes, int ano)
+    public async Task<List<Despesa>> ListarVisiveisPorCompetenciaAsync(int usuarioId, int? familiaId, int mes, int ano, TipoCategoria? tipo = null)
     {
         var inicioMes = new DateOnly(ano, mes, 1);
         var fimMes = inicioMes.AddMonths(1).AddDays(-1);
@@ -67,6 +67,11 @@ public class DespesaRepository : IDespesaRepository
              d.DataInicio <= fimMes &&
              (d.DataFim == null || d.DataFim >= inicioMes) &&
              d.DataInicio.Month == mes));
+
+        if (tipo.HasValue)
+        {
+            query = query.Where(d => d.Tipo == tipo.Value);
+        }
 
         return await query
             .OrderBy(d => d.DataInicio)

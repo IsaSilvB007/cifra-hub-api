@@ -1,4 +1,5 @@
 using CifraHub.Api.DTOs.Despesa;
+using CifraHub.Api.Enums;
 using CifraHub.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -6,7 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace CifraHub.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/transacoes")]
+[Tags("Transacoes")]
 [Authorize]
 public class DespesasController : ControllerBase
 {
@@ -21,11 +23,14 @@ public class DespesasController : ControllerBase
     [ProducesResponseType(typeof(List<DespesasResponseDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    public async Task<IActionResult> Listar([FromQuery] int mes, [FromQuery] int ano)
+    public async Task<IActionResult> Listar(
+        [FromQuery] int mes,
+        [FromQuery] int ano,
+        [FromQuery] TipoCategoria? tipo = null)
     {
         try
         {
-            var despesas = await _despesaService.ListarPorCompetenciaAsync(mes, ano);
+            var despesas = await _despesaService.ListarPorCompetenciaAsync(mes, ano, tipo);
             return Ok(despesas);
         }
         catch (ArgumentException ex)
